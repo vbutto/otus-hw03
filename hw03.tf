@@ -28,7 +28,7 @@ resource "yandex_vpc_subnet" "subnet2" {
 resource "yandex_vpc_subnet" "subnet3" {
   name           = "subnet3"
   zone           = var.zone
-  network_id     = yandex_vpc_network.hw08_network.id
+  network_id     = yandex_vpc_network.hw03_network.id
   v4_cidr_blocks = ["10.3.0.0/24"]
 }
 
@@ -133,10 +133,11 @@ resource "yandex_vpc_security_group" "sg_vm3" {
 
 # VM в subnet1
 resource "yandex_compute_instance" "vm1" {
-  name        = "hw03-vm1"
-  hostname    = "vm1"
-  zone        = var.zone
-  platform_id = "standard-v1"
+  name                      = "hw03-vm1"
+  hostname                  = "vm1"
+  zone                      = var.zone
+  platform_id               = "standard-v1"
+  allow_stopping_for_update = true
 
   resources {
     cores         = 2
@@ -169,10 +170,11 @@ resource "yandex_compute_instance" "vm1" {
 
 # VM в subnet2
 resource "yandex_compute_instance" "vm2" {
-  name        = "hw03-vm2"
-  hostname    = "vm2"
-  zone        = var.zone
-  platform_id = "standard-v1"
+  name                      = "hw03-vm2"
+  hostname                  = "vm2"
+  zone                      = var.zone
+  platform_id               = "standard-v1"
+  allow_stopping_for_update = true
 
   resources {
     cores         = 2
@@ -205,13 +207,20 @@ resource "yandex_compute_instance" "vm2" {
 
 # VM в subnet3
 resource "yandex_compute_instance" "vm3" {
-  name     = "hw03-vm3"
-  hostname = "vm3"
-  zone     = var.zone
+  name                      = "hw03-vm3"
+  hostname                  = "vm3"
+  zone                      = var.zone
+  platform_id               = "standard-v1"
+  allow_stopping_for_update = true
 
   resources {
-    cores  = 2
-    memory = 2
+    cores         = 2
+    memory        = 2
+    core_fraction = 20
+  }
+
+  scheduling_policy {
+    preemptible = true
   }
 
   boot_disk {
