@@ -39,8 +39,3 @@ variable "my_ip" {
   default     = ""
 }
 
-variable "load_test_enabled" {
-  description = "Enable load testing infrastructure"
-  type        = bool
-  default     = true
-}
